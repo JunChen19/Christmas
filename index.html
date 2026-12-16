@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#010710">
-<meta name="description" content="点亮圣诞树，在飘雪、炉火和极光之间，听一首圣诞歌，给身边的人写一句祝福。">
+<meta name="description" content="点亮圣诞树，在飘雪、炉火、极光和星河之间，听一首圣诞歌，给身边的人写一句祝福。">
 <title>圣诞夜 · 岁末有雪，身边有你</title>
 <link rel="stylesheet" href="assets/night.css">
 <style>
@@ -43,7 +43,9 @@ html.page-expanded,html.page-expanded body{overflow:hidden;overscroll-behavior:n
              https://www.pexels.com/video/campfire-at-night-855587/
              https://www.pexels.com/video/close-up-footage-of-burning-fire-woods-5952389/ -->
         <div class="night-layer lake"></div><div class="night-layer chalet"><div class="night-fire"></div></div><div class="night-layer aurora"></div>
+        <div class="night-layer maextro"></div>
         <canvas aria-hidden="true"></canvas>
+        <button class="night-welcome" aria-label="点亮尊界 S800 迎宾灯" hidden></button>
         <button class="night-hidden-gift" aria-label="拆开树下的礼物" data-open="gift"></button>
         <button class="night-rotate" aria-label="拖动或按左右键旋转星光树" hidden></button>
         <button class="night-locket" aria-label="查看树上的照片" data-open="album" hidden><img alt="我的圣诞照片"></button>
@@ -63,6 +65,9 @@ html.page-expanded,html.page-expanded body{overflow:hidden;overscroll-behavior:n
     </header>
     <button class="night-reset-zoom" hidden>复位</button>
     <div class="night-letter">
+      <div class="night-signature">
+        <b>HUAWEI</b><span>尊界 S800</span>
+      </div>
       <h1 lang="en"><span>Merry</span> <span>Christmas</span></h1>
       <div class="night-wish"><i></i><span>岁末有雪，身边有你</span><i></i></div>
       <button class="night-primary night-start"><svg><use href="#n8-spark"/></svg>点亮圣诞</button>
@@ -97,7 +102,8 @@ html.page-expanded,html.page-expanded body{overflow:hidden;overscroll-behavior:n
       <div data-box="scene">
         <button class="night-row" data-view="0"><span class="night-thumb lake"></span>雪夜鎏金<svg><use href="#n8-check"/></svg></button>
         <button class="night-row" data-view="1"><span class="night-thumb chalet"></span>壁炉暖冬<svg><use href="#n8-check"/></svg></button>
-        <button class="night-row" data-view="2"><span class="night-thumb aurora">✦</span>极光星树<svg><use href="#n8-check"/></svg></button>
+        <button class="night-row" data-view="2"><span class="night-thumb aurora"></span>极光星树<svg><use href="#n8-check"/></svg></button>
+        <button class="night-row" data-view="3"><span class="night-thumb maextro"></span>尊界星河<svg><use href="#n8-check"/></svg></button>
       </div>
       <div data-box="mood">
         <label><span class="night-weather">飘雪密度</span><output></output><input type="range" min="0" max="100" data-val="snow"></label>

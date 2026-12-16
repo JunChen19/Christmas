@@ -6,9 +6,10 @@
   const labels={scene:'圣诞场景',mood:'氛围调节',wish:'写下圣诞心愿',album:'树上的相册',songs:'圣诞歌单',gift:'树下的礼物'};
   const songs=['Jingle Bells','We Wish You a Merry Christmas','Deck the Halls'];
   const names=['铃儿响叮当','祝你圣诞快乐','装饰大厅'];
-  const views=['雪夜鎏金','壁炉暖冬','极光星树'];
+  const views=['雪夜鎏金','壁炉暖冬','极光星树','尊界星河'];
+  const initialScene=new URLSearchParams(location.search).get('scene')==='s800'?3:1;
   const gifts=['和身边的人合张影，把这场雪留在照片里。','一起唱完《铃儿响叮当》的副歌。','给最想念的人录一句圣诞快乐。','说一件今年想谢谢对方的小事。','让最小的乘客选下一首歌。','给新的一年选一个想一起去的地方。','给自己放一首歌的假，安静看雪。','闭上眼，许一个留到明年拆开的心愿。'];
-  const mode={scene:1,snow:44,light:100,volume:42,sync:true,song:0};
+  const mode={scene:initialScene,snow:44,light:100,volume:42,sync:true,song:0};
   const music=createCarols(),winter=makeWinter(q('canvas'),mode,music,endShow);
   const rotate=q('.night-rotate'),toggle=q('.night-toggle'),photo=q('.night-photo img'),locket=q('.night-locket');
   const zoom=makePinch(screen,q('.night-world'),rotate,winter);
@@ -51,7 +52,7 @@
   function restore(state){
     const s=state?.privateContent;
     if(s){
-      for(const [key,min,max] of [['snow',0,100],['volume',0,100],['light',35,110],['scene',0,2],['song',0,2]]){
+      for(const [key,min,max] of [['snow',0,100],['volume',0,100],['light',35,110],['scene',0,views.length-1],['song',0,2]]){
         if(!Number.isInteger(s[key])||s[key]<min||s[key]>max)continue;
         if(key==='song'&&playing&&mode.song!==s.song)stopMusic();
         mode[key]=s[key];
@@ -61,11 +62,15 @@
     render();
   }
   function render(){
-    if(screen.dataset.theme!==String(mode.scene))zoom.reset();
-    if(mode.scene===1)q('.night-layer.chalet').classList.add('loaded');
+    if(screen.dataset.theme!==String(mode.scene)){
+      zoom.reset();
+      if(mode.scene===3)winter.welcome();
+    }
+    all('.night-layer')[mode.scene].classList.add('loaded');
     screen.dataset.theme=mode.scene;
     root.style.setProperty('--brightness',mode.light/100);
     rotate.hidden=mode.scene!==2;
+    q('.night-welcome').hidden=mode.scene!==3;
     q('.night-hidden-gift').hidden=!rotate.hidden;
     q('.night-sync').checked=mode.sync;
     q('.night-weather').textContent=mode.scene===1?'窗外飘雪':'飘雪密度';
@@ -134,6 +139,7 @@
     fadeTimer=setTimeout(()=>screen.classList.remove('no-title'),6360);
   }
   q('.night-start').onclick=startShow;
+  q('.night-welcome').onclick=()=>winter.welcome();
   q('.night-focus').onclick=e=>{
     hideControls(e.currentTarget);
     clearTimeout(toastTime);toast.hidden=true;
@@ -209,13 +215,14 @@
     }
     if(!panel.hidden&&e.key==='Tab'){
       const controls=[...panel.querySelectorAll('button,input')].filter(el=>el.offsetWidth>0);
-      if(e.shiftKey&&e.target===controls[0]){e.preventDefault();controls.at(-1).focus()}
-      if(!e.shiftKey&&e.target===controls.at(-1)){e.preventDefault();controls[0].focus()}
+      const last=controls[controls.length-1];
+      if(e.shiftKey&&e.target===controls[0]){e.preventDefault();last.focus()}
+      if(!e.shiftKey&&e.target===last){e.preventDefault();controls[0].focus()}
     }
   });
   for(const b of all('[data-view]'))b.onclick=()=>{
     mode.scene=Number(b.dataset.view);render();closePanel();save();
-    notify(mode.scene===2?'左右拖动旋转 · 双指缩放':'双指缩放 · 双击查看近景');
+    notify(mode.scene===2?'左右拖动旋转 · 双指缩放':mode.scene===3?'轻触车身点亮迎宾灯 · 双指缩放':'双指缩放 · 双击查看近景');
   };
   for(const b of all('[data-song]'))b.onclick=()=>{play(+b.dataset.song,true);closePanel();save()};
   for(const b of all('[data-skip]'))b.onclick=()=>{play((mode.song+Number(b.dataset.skip)+3)%3,true);save()};
