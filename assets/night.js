@@ -10,7 +10,7 @@
   const initialScene=new URLSearchParams(location.search).get('scene')==='s800'?3:1;
   const gifts=['和身边的人合张影，把这场雪留在照片里。','一起唱完《铃儿响叮当》的副歌。','给最想念的人录一句圣诞快乐。','说一件今年想谢谢对方的小事。','让最小的乘客选下一首歌。','给新的一年选一个想一起去的地方。','给自己放一首歌的假，安静看雪。','闭上眼，许一个留到明年拆开的心愿。'];
   const mode={scene:initialScene,snow:44,light:100,volume:42,sync:true,song:0};
-  const music=createCarols(),winter=makeWinter(q('canvas'),mode,music,endShow);
+  const music=createCarols(),winter=makeWinter(q('canvas'),mode,music);
   const rotate=q('.night-rotate'),toggle=q('.night-toggle'),photo=q('.night-photo img'),locket=q('.night-locket');
   const zoom=makePinch(screen,q('.night-world'),rotate,winter);
   const clockLabel=q('.night-until'),units=q('.night-units'),digits=all('.night-units b');
@@ -39,8 +39,8 @@
   updateClock();
   document.addEventListener('visibilitychange',updateClock);
   window.addEventListener('pageshow',updateClock);
-  let playing=false,gift=Math.floor(Math.random()*8),owner,fadeTimer,toastTime,mediaURL,serial=0;
-  let wakeSource=null;
+  let playing=false,gift=Math.floor(Math.random()*8),owner,toastTime,mediaURL,serial=0;
+  let awaitingMusic=true;
   function notify(s){
     clearTimeout(toastTime);toast.textContent=s;toast.hidden=false;
     toastTime=setTimeout(()=>toast.hidden=true,2400);
@@ -64,7 +64,7 @@
   function render(){
     if(screen.dataset.theme!==String(mode.scene)){
       zoom.reset();
-      if(mode.scene===3)winter.welcome();
+      winter.illuminate();
     }
     all('.night-layer')[mode.scene].classList.add('loaded');
     screen.dataset.theme=mode.scene;
@@ -90,16 +90,27 @@
     music.setVolume(mode.volume/100);
   }
   function stopMusic(){
-    serial++;music.pause();playing=false;render();
+    awaitingMusic=false;serial++;music.pause();playing=false;render();
   }
-  async function play(index,fresh=false){
+  async function play(index,fresh=false,automatic=false){
     const id=++serial;
-    mode.song=index;playing=true;render();
-    try{await music.play(index,fresh)}
+    try{
+      const ready=automatic?music.tryAutoplay(index):music.play(index,fresh);
+      if(ready===false)return;
+      awaitingMusic=false;mode.song=index;playing=true;render();
+      await ready;
+    }
     catch{
-      if(serial===id){stopMusic();notify('当前环境无法播放音乐')}
+      if(serial!==id)return;
+      stopMusic();
+      if(automatic)awaitingMusic=true;
+      else if(!screen.classList.contains('quiet'))notify('当前环境无法播放音乐');
     }
   }
+  // A direct player action handles its own playback, including manual pause.
+  root.addEventListener('click',e=>{
+    if(awaitingMusic&&!document.hidden&&!e.target.closest('.night-toggle,[data-skip],[data-song]'))play(mode.song);
+  },true);
   function newGift(){
     q('[data-box=gift] p').textContent=gifts[gift++%gifts.length];
   }
@@ -117,36 +128,16 @@
     b.setAttribute('aria-expanded',true);screen.classList.add('panel-open');
     shade.hidden=panel.hidden=false;q('.night-close').focus({preventScroll:true});
   }
-  function hideControls(start){
-    wakeSource=start;
-    for(const el of all('.night-chrome,.night-letter,.night-world'))el.inert=true;
-    back.hidden=false;back.focus({preventScroll:true});
-  }
-  function endShow(){
-    clearTimeout(fadeTimer);winter.stop();
-    screen.classList.remove('quiet','showing','no-title');
-    for(const el of all('.night-chrome,.night-letter,.night-world'))el.inert=false;
-    back.hidden=true;
-    if(wakeSource)wakeSource.focus({preventScroll:true});
-    wakeSource=null;
-  }
-  function startShow(){
-    zoom.reset();
-    hideControls(q('.night-start'));
-    screen.classList.add('showing','no-title');
-    play(mode.song,true);winter.show();
-    back.setAttribute('aria-label','结束灯光秀');
-    fadeTimer=setTimeout(()=>screen.classList.remove('no-title'),6360);
-  }
-  q('.night-start').onclick=startShow;
-  q('.night-welcome').onclick=()=>winter.welcome();
-  q('.night-focus').onclick=e=>{
-    hideControls(e.currentTarget);
+  function setImmersive(on){
     clearTimeout(toastTime);toast.hidden=true;
-    screen.classList.add('quiet');
-    back.setAttribute('aria-label','轻触退出沉浸模式');
-  };
-  back.onclick=endShow;
+    screen.classList.toggle('quiet',on);
+    for(const el of all('.night-topright,footer,.night-world'))el.inert=on;
+    back.hidden=!on;
+    (on?back:q('.night-focus')).focus({preventScroll:true});
+  }
+  q('.night-welcome').onclick=()=>winter.welcome();
+  q('.night-focus').onclick=()=>setImmersive(true);
+  back.onclick=()=>setImmersive(false);
   // Fullscreen and hiding the interface are independent, including on system exit.
   const fullButton=q('.night-full');
   const fullscreenElement=()=>document.fullscreenElement||document.webkitFullscreenElement;
@@ -209,7 +200,7 @@
   root.addEventListener('keydown',e=>{
     if(e.key==='Escape'){
       if(!panel.hidden)closePanel();
-      else if(!back.hidden)endShow();
+      else if(!back.hidden)setImmersive(false);
       else if(requested)closeFullscreen();
       else if(screen.classList.contains('zoomed'))zoom.reset();
     }
@@ -266,10 +257,14 @@
   };
   rotate.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight')winter.turn(e.key==='ArrowLeft'?-.6:.6)};
   rotate.onclick=e=>{if(e.detail===0)winter.turn(.9)};
-  document.addEventListener('visibilitychange',()=>{
-    if(document.hidden){stopMusic();if(screen.classList.contains('showing'))endShow()}
-  });
   restore(window.openai?.widgetState);
+  function syncActivity(){
+    if(document.hidden){
+      if(playing)stopMusic();
+    }else if(awaitingMusic)play(mode.song,true,true);
+  }
+  document.addEventListener('visibilitychange',syncActivity);
+  syncActivity();
   window.addEventListener('openai:set_globals',e=>restore(e.detail?.globals?.widgetState));
   if(globalThis.Tweak){
     const tweak=new Tweak({container:root,onChange:render});

@@ -35,7 +35,7 @@ function makePinch(screen,world,rotate,winter){
   }
   button.onclick=reset;
   function allowed(target){
-    if(screen.classList.contains('panel-open')||screen.classList.contains('showing'))return false;
+    if(screen.classList.contains('panel-open'))return false;
     return stage.contains(target)||(screen.classList.contains('quiet')&&back.contains(target));
   }
   function frame(){

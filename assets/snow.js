@@ -1,4 +1,4 @@
-function makeWinter(canvas, mode, music, finishShow){
+function makeWinter(canvas, mode, music){
   const c=canvas.getContext('2d'), pi=Math.PI, tau=2*pi;
   const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const coords=[[[651,279],[621,357],[687,375],[609,453],[699,147],[687,237],[747,315],[711,201],[855,411],[699,309],[627,423],[669,333],[723,291],[801,423],[645,357],[639,303],[813,327],[645,495],[585,459],[723,231],[735,393],[741,483],[705,279],[753,261],[657,237],[741,165],[699,171],[663,393],[759,351],[783,231],[657,447],[663,303],[585,393],[741,369],[693,447],[561,465],[765,219],[753,183],[771,465],[825,471],[603,381],[759,519],[669,255],[621,327],[723,435],[633,459],[837,339],[831,429],[777,369],[789,483],[819,411],[783,273],[729,135],[597,423],[753,423],[597,477],[549,513],[687,471],[723,261],[711,399],[681,183],[771,303],[789,405],[723,345],[855,489],[669,363],[753,147],[675,279],[639,381],[711,123],[765,489],[747,291],[861,447],[807,279],[705,333],[891,477],[735,201],[573,435],[681,207],[561,495],[813,387],[801,459],[813,357],[741,453],[717,477],[681,423],[759,387],[843,459],[855,375],[699,357],[723,183]],[[677.9,87.1],[695.4,92.1],[661.4,93.3],[708.1,97.2],[698.1,104.8],[682.8,106.3],[651.2,112.1],[717.7,118.1],[679.2,123.2],[735.3,138.0],[667.5,143.7],[722.2,152.8],[623.6,169.9],[724.1,177.3],[711.9,178.0],[658.8,178.6],[758.7,196.3],[612.6,209.6],[696.1,216.7],[767.2,217.9],[646.2,218.4],[628.4,221.2],[663.2,226.0],[745.7,226.0],[711.9,229.4],[696.1,232.2],[658.4,241.6],[693.8,248.1],[733.3,248.2],[717.0,251.7],[762.2,258.1],[759.7,269.0],[674.3,271.4],[586.6,273.1],[597.4,280.8],[615.5,284.1],[650.7,285.6],[773.0,287.2],[659.3,290.4],[706.9,298.6],[696.7,298.9],[631.6,308.7],[646.7,311.4],[691.1,315.9],[714.8,318.5],[763.5,321.7],[620.5,327.5],[568.1,329.2],[737.7,329.8],[780.2,333.0],[814.0,338.7],[566.6,340.3],[588.5,341.3],[771.7,347.2],[803.0,352.1],[556.3,353.5],[726.5,356.8],[684.5,359.9],[636.5,361.0],[657.1,365.0],[670.7,367.7],[551.1,372.1],[766.0,373.4],[560.5,376.0],[692.6,379.0],[794.1,385.0],[824.2,385.1],[724.2,389.0],[763.1,397.6],[736.8,409.8],[649.3,415.1],[597.9,418.9],[663.3,424.3],[547.6,427.4],[678.0,428.8],[693.3,435.2],[844.9,439.1],[631.4,440.2],[535.4,440.5],[805.7,441.6],[748.2,445.9],[562.9,456.4],[826.6,461.8]]];
@@ -111,10 +111,9 @@ function makeWinter(canvas, mode, music, finishShow){
   const stage=canvas.closest('.night-stage');
   let visibleLeft=0;
   function heart(t,sx,sy){
-    // Fit the surprise between the cropped left edge and the tree or mantel.
-    const indoor=mode.scene===1, room=(indoor?540:565)-visibleLeft;
-    const scale=Math.min(indoor?.79:1,Math.max(.5,room/340));
-    const mid=visibleLeft+Math.max(room*.46,scale*148+10),top=254;
+    // Keep the heart beside the tree, clear of the persistent greeting.
+    const scale=.46,mid=Math.max(visibleLeft+86,sx-155);
+    const top=mode.scene===1&&visibleLeft>185?342:222;
     const path=k=>{
       if(k<.31){
         const u=k/.31;
@@ -131,7 +130,7 @@ function makeWinter(canvas, mode, music, finishShow){
     for(let i=0;i<900;i++){
       const [k,x,y,h]=dust[i],age=f-k;
       if(age<0)continue;
-      const [xx,yy]=path(k),spread=3+14*h+Math.max(0,t-5.86)*90;
+      const [xx,yy]=path(k),spread=2+8*h+Math.max(0,t-5.86)*70;
       const opacity=(k<.49?clamp(1-age*4):.48+h*.51)*a;
       draw(i%5?gold:amber,xx+x*spread,yy+y*spread,1+h*3.5,opacity);
     }
@@ -141,7 +140,7 @@ function makeWinter(canvas, mode, music, finishShow){
       c.stroke();glint(...path(f),17,a);
       if(f>=.49){for(let j=.49;j<f;j+=.0025)draw(gold,...path(j),8,.43*a)}
     }
-    surprise(t-1.6,sx,sy,.9);surprise(t-5.18,mid,top,.97);surprise(t-5.65,mid+75,top-110,.74);
+    surprise(t-1.6,sx,sy,.9);surprise(t-5.18,mid,top,.8);
   }
   // Sweep along the S800 light strips, then follow the side reflections to the tree.
   let welcomeStart=-Infinity;
@@ -176,10 +175,10 @@ function makeWinter(canvas, mode, music, finishShow){
     const t=still?0:ms*.001,u=mode.scene,[sx,sy]=tops[u],beat=mode.sync?music.getBeat():0;
     const amp=beat>0&&!still?(.48+.52*Math.exp(-(beat%1)*5)):0;
     const elapsed=showStart===null?null:(ms-showStart)*.001;
-    const lit=elapsed===null?0:ease(elapsed*.6)*ease((8-elapsed)*.9);
+    const lit=elapsed===null?1:.42+.58*ease(elapsed*.6);
     c.clearRect(0,0,1000,625);c.globalCompositeOperation='lighter';
     if(u===2)tree(t,beat,amp);
-    if(u===3)welcome(t,elapsed??(ms-welcomeStart)*.001,lit);
+    if(u===3)welcome(t,(ms-welcomeStart)*.001,lit);
     if(coords[u]){
       coords[u].forEach(([x,y],i)=>{
         const sh=.5+.5*Math.sin(t*1.88+i*9.68);
@@ -198,9 +197,9 @@ function makeWinter(canvas, mode, music, finishShow){
     glint(sx,sy,19+amp*15+7*Math.cos(t*1.46)+lit*8,.48+amp*.35);
     draw(amber,sx,sy,78+amp*19,.33+.17*Math.sin(t*1.3));
     snow(t,u===1);
-    if(showStart!==null){
-      if(!still)heart(elapsed,sx,sy);
-      if(elapsed>8){showStart=null;finishShow()}
+    if(elapsed!==null){
+      if(elapsed<8)heart(elapsed,sx,sy);
+      else showStart=null;
     }
     if(sparkStart!==null){
       if(!still)surprise((ms-sparkStart)*.001,sx,sy,1);
@@ -227,8 +226,10 @@ function makeWinter(canvas, mode, music, finishShow){
   resize();
   return {
     welcome(){welcomeStart=performance.now()},
-    show(){resize();showStart=performance.now()},
-    stop(){showStart=null},
+    illuminate(){
+      showStart=still?null:performance.now();
+      if(mode.scene===3)welcomeStart=performance.now();
+    },
     sparkle(){sparkStart=performance.now()},
     turn(x){spin+=x}
   };

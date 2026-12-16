@@ -44,31 +44,30 @@
 #winter-night .night-topright svg{width:max(17px,2.1cqw);height:max(17px,2.1cqw)}
 #winter-night .night-full[aria-pressed=true]{color:var(--gold);border-color:#ffdfaa78}
 #winter-night .night-reset-zoom{position:absolute;left:4.2%;top:19%;font-variant-numeric:tabular-nums;min-width:100px}
-#winter-night :is(.panel-open,.quiet,.showing) .night-reset-zoom{display:none}
-#winter-night .zoomed .night-letter{visibility:hidden;opacity:0}
+#winter-night :is(.panel-open,.quiet) .night-reset-zoom{display:none}
+#winter-night .panel-open .night-letter,#winter-night .zoomed:not(.quiet) .night-letter{visibility:hidden;opacity:0}
 #winter-night .zoomed .night-stage{cursor:grab}
-#winter-night [data-theme="1"] .night-letter{left:.4%;width:35%;top:25%}
+#winter-night [data-theme="1"] .night-letter{left:.4%;width:35%}
 #winter-night [data-theme="1"] .night-letter h1{font-size:8.5cqw}
-#winter-night [data-theme="1"] .night-wish{font-size:max(13px,1.66cqw);margin:2.9cqw 0 3.6cqw}
+#winter-night [data-theme="1"] .night-wish{font-size:max(13px,1.66cqw);margin:2.9cqw 0 0}
 #winter-night [data-theme="1"] .night-wish span{max-width:28cqw}
 #winter-night [data-theme="1"] .night-locket{left:46%;top:44%}
 #winter-night [data-theme="1"] .night-hidden-gift{left:38%;width:24%;bottom:23%}
 #winter-night .night-panel [data-box=mood] p{font-size:.88em;margin-bottom:0}
 #winter-night .night-advice{line-height:1.3;letter-spacing:.035em;font-size:max(11px,1.3cqw);font-weight:400;color:#dfe3ec;text-align:center;text-shadow:0 1px 5px #000}
-#winter-night .night-letter{position:absolute;width:44%;left:3.3%;top:21.5%;display:flex;flex-direction:column;align-items:center;transition:opacity .6s,translate .6s;text-align:center;pointer-events:none}
+#winter-night .night-letter{position:absolute;width:44%;left:3.3%;display:flex;flex-direction:column;align-items:center;transition:opacity .6s,translate .6s;text-align:center;pointer-events:none}
 #winter-night .night-letter h1{display:flex;flex-direction:column;width:100%;font:400 9.55cqw/.91 WinterGreeting,"Snell Roundhand",cursive;transform:rotate(-6deg);color:var(--gold);filter:drop-shadow(0 1px 1.2cqw #ffa91c33)}
 #winter-night .night-letter h1 span{display:block;width:100%;white-space:nowrap;background:linear-gradient(157deg,#db9754 4%,#ffe4a8 28%,#fff5d5 52%,#eac182 76%,#ffeac9);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;padding:.38em 0;margin:-.38em 0}
 #winter-night .night-letter h1 span:first-child{padding-right:3cqw;font-size:.95em}
 #winter-night .night-letter h1 span+span{font-size:.988em}
 #winter-night .night-letter h1:before,#winter-night .night-letter h1:after{content:"";position:absolute;background:var(--gold);inset:16% 17% auto auto;width:1.56cqw;height:2.1cqw;clip-path:polygon(50% 0,58% 40%,100% 50%,58% 59%,50% 100%,42% 59%,0 50%,42% 40%)}
 #winter-night .night-letter h1:after{inset:9% 21% auto auto;width:.83cqw;height:1cqw}
-#winter-night .night-wish{display:flex;align-items:center;justify-content:center;gap:1.65cqw;letter-spacing:.16em;color:#ffeed3;font-size:max(13px,1.83cqw);text-shadow:0 1px 6px #000,0 0 15px #031022;line-height:1.6;margin:3.2cqw 0 4.3cqw}
+#winter-night .night-wish{display:flex;align-items:center;justify-content:center;gap:1.65cqw;letter-spacing:.16em;color:#ffeed3;font-size:max(13px,1.83cqw);text-shadow:0 1px 6px #000,0 0 15px #031022;line-height:1.6;margin:3.2cqw 0 0}
 #winter-night .night-wish span{max-width:34cqw;overflow-wrap:anywhere;white-space:pre-wrap}
 #winter-night .night-wish i{width:3.4cqw;height:1px;position:relative;background:linear-gradient(90deg,transparent,#ecc07f)}
 #winter-night .night-wish i:after{content:"";position:absolute;width:.46cqw;height:.46cqw;right:0;top:50%;transform:translateY(-50%) rotate(45deg);background:#ffd997}
 #winter-night .night-wish i:last-child{transform:rotate(180deg)}
 #winter-night .night-primary{pointer-events:auto;color:#372411;letter-spacing:.08em;gap:.88cqw;background:linear-gradient(113deg,#ffecc9,#ecc083);box-shadow:inset 0 1px 0 #fff8,0 3px 22px #08080b40;font-weight:500;min-height:max(40px,5.25cqw);padding:0 2.7cqw;border-radius:6em;font-size:max(14px,1.8cqw)}
-#winter-night .night-start svg{width:2.3cqw;height:2.3cqw;stroke-width:1.7}
 #winter-night footer{bottom:4.3%;text-shadow:0 1px 5px #000}
 #winter-night .night-music,#winter-night .night-player,#winter-night nav{display:flex;align-items:center}
 #winter-night .night-music{gap:2.3cqw}
@@ -87,8 +86,8 @@
 #winter-night nav button{border-radius:1.1cqw;flex-direction:column;gap:.56cqw;width:6.1cqw;min-height:44px;font-size:max(12px,1.47cqw);letter-spacing:.06em;text-shadow:0 1px 3px #010817}
 #winter-night nav button svg{width:2.98cqw;height:2.98cqw;stroke-width:1.48;filter:drop-shadow(0 1px 4px #010817)}
 #winter-night nav button[aria-expanded=true]{color:var(--gold)}
-#winter-night .night-screen:is(.quiet,.showing) :is(.night-chrome,.night-start,.night-vignette),#winter-night .night-screen:is(.quiet,.no-title,.panel-open) .night-letter{opacity:0;pointer-events:none}
-#winter-night .night-screen:is(.quiet,.no-title,.panel-open) .night-start{pointer-events:none}
+#winter-night .night-topright{transition:opacity .46s}
+#winter-night .quiet :is(.night-topright,footer,.night-vignette){opacity:0;pointer-events:none}
 #winter-night .night-return,#winter-night .night-scrim{touch-action:manipulation;transform:none}
 #winter-night .night-scrim{background:#00000026}
 #winter-night .night-hidden-gift{position:absolute;left:54%;width:32%;height:11%;bottom:16%}
@@ -154,6 +153,9 @@
 #winter-night .night-screen.quiet .night-return{touch-action:none;cursor:default}
 #winter-night .night-panel{max-height:94%;overflow:auto;overscroll-behavior:contain}
 
+@container (aspect-ratio > 23/20){
+  #winter-night .night-letter{top:47%;transform:translateY(-50%)}
+}
 /* Both ordinary windows and fullscreen use the same live display rectangle.
    Keep the 1000 × 625 scene, its fire, canvas lights and hit targets together. */
 #winter-night .night-stage{
@@ -175,11 +177,10 @@
     left:auto;right:0;
     mask-image:linear-gradient(to right,transparent,#000 min(26%,100cqw - 155cqh));
   }
-  #winter-night .night-screen .night-letter{width:42%;left:clamp(2%,26% - 39cqh,11%);top:20%}
+  #winter-night .night-screen .night-letter{width:42%;left:clamp(2%,26% - 39cqh,11%)}
   #winter-night .night-screen .night-letter h1{font-size:14.5cqh}
-  #winter-night .night-screen .night-wish{font-size:max(12px,3cqh);margin:4.7cqh 0 5.2cqh}
+  #winter-night .night-screen .night-wish{font-size:max(12px,3cqh);margin:4.7cqh 0 0}
   #winter-night .night-screen .night-wish span{max-width:34cqw}
-  #winter-night .night-screen .night-start{min-height:max(44px,9cqh);font-size:max(14px,3.3cqh);padding:0 4cqh}
   #winter-night .night-screen .night-topright button{min-height:max(44px,7.5cqh);font-size:max(13px,2.7cqh);padding:0 2.4cqh}
   #winter-night .night-screen .night-topright svg{width:max(17px,3.8cqh);height:max(17px,3.8cqh)}
   #winter-night .night-screen .night-topright{gap:1.6cqh}
@@ -200,7 +201,6 @@
     width:100%;inset:49% auto auto 0;transform:translateY(-50%);
   }
   #winter-night .night-screen:not(.quiet) .night-stage{mask-image:linear-gradient(transparent,#000 5%,#000 89%,transparent)}
-  #winter-night .night-screen:not(.quiet) .night-letter{top:calc(49% - 17.5cqw)}
 }
 
 /* The 54:59 portrait panel can be slightly wider than tall after system bars.
@@ -223,11 +223,11 @@
   }
   #winter-night [data-theme="1"] .night-stage{--frame:min(146cqw,119cqh);top:56%}
   #winter-night .night-screen.quiet .night-stage{
-    --frame:min(201cqw,160cqh);
-    top:50%;right:min(0px,50cqw - var(--frame)*.28);
+    --frame:min(201cqw,134cqh);
+    top:60%;right:min(0px,50cqw - var(--frame)*.28);
     mask-image:linear-gradient(transparent,#000 5%,#000 90%,transparent)
   }
-  #winter-night [data-theme="1"].quiet .night-stage{--frame:min(151cqw,160cqh);right:0}
+  #winter-night [data-theme="1"].quiet .night-stage{--frame:min(151cqw,160cqh);right:0;top:56%}
   #winter-night .night-vignette{
     background:linear-gradient(180deg,transparent 67%,#020a1640 78%,#020915f2 85%,#020915 98%);
   }
@@ -243,7 +243,7 @@
   #winter-night .night-topright button{min-width:44px;min-height:var(--bar);gap:1cqw;padding:0 2.2cqw}
   #winter-night .night-topright svg{width:max(17px,3.1cqmin);height:max(17px,3.1cqmin)}
   #winter-night .night-reset-zoom{top:14%;padding:0 3cqw;font-size:max(14px,2.3cqmin)}
-  #winter-night .night-letter,#winter-night footer{
+  #winter-night footer{
     --row:max(44px,7.25cqmin);
     --foot:1.9cqh;--gap:1.65cqh;
   }
@@ -261,21 +261,16 @@
   #winter-night .night-screen .night-wish span{max-width:76cqw}
   #winter-night .night-wish i{width:5.8cqw}
   #winter-night .night-wish i:after{width:.65cqw;height:.65cqw}
-  #winter-night .night-start{
-    position:absolute;bottom:calc(var(--foot) + var(--row) + var(--gap));right:5%;width:24%;
-    font-size:max(14px,2.5cqmin);min-height:var(--row);gap:1.1cqw;letter-spacing:.06em;padding:0;
-  }
-  #winter-night .night-start svg{width:max(17px,3.4cqmin);height:max(17px,3.4cqmin)}
   #winter-night footer.night-chrome{
     display:grid;grid-template-columns:100%;grid-template-rows:repeat(2,var(--row));
     bottom:var(--foot);inset-inline:5%;row-gap:var(--gap);pointer-events:none
   }
   #winter-night footer button{pointer-events:auto}
-  #winter-night .night-screen:is(.quiet,.showing) footer button{pointer-events:none}
+  #winter-night .night-screen.quiet footer button{pointer-events:none}
   #winter-night .night-advice{display:none}
-  #winter-night .night-music{width:70%;justify-content:space-between;gap:1cqw}
+  #winter-night .night-music{width:100%;justify-content:space-between;gap:1cqw}
   #winter-night .night-track{gap:1.8cqw;min-height:44px}
-  #winter-night .night-songtext{max-width:23cqw;min-width:16cqw}
+  #winter-night .night-songtext{max-width:45cqw;min-width:16cqw}
   #winter-night .night-songtext small{font-size:max(11px,1.92cqmin)}
   #winter-night .night-songtext strong{font-size:max(14px,2.53cqmin)}
   #winter-night .night-art{width:var(--row);height:var(--row);border-radius:1.5cqw}
@@ -310,9 +305,8 @@
   #winter-night .night-units b:first-child{margin-left:0}
   #winter-night .night-topright button{font-size:12px}
   #winter-night .night-player{gap:0}
-  #winter-night .night-songtext{max-width:calc(60cqw - 176px)}
+  #winter-night .night-songtext{max-width:calc(86cqw - 185px)}
   #winter-night .night-panel{width:90%;left:5%;padding:4.5cqw;border-radius:4cqw}
-  #winter-night .night-start{font-size:13px}
 }
 @container (max-aspect-ratio:23/20) and (max-width:425px){
   #winter-night .night-topright svg{display:none}
@@ -325,26 +319,21 @@
   #winter-night .night-screen .night-letter{padding-top:calc(3.1cqh + 44px)}
   #winter-night .night-screen .night-letter h1{font-size:max(26px,7.3cqh)}
   #winter-night .night-screen .night-wish{margin:.4cqh 0 0;font-size:11px}
-  #winter-night .night-letter,#winter-night footer{--foot:.65cqh;--gap:1.2cqh}
+  #winter-night footer{--foot:.65cqh;--gap:1.2cqh}
   #winter-night .night-art{width:36px;height:36px}
 }
 @container (min-aspect-ratio:2/3) and (max-aspect-ratio:23/20) and (max-width:425px){
-  #winter-night .night-start svg,#winter-night .night-songtext,#winter-night .night-wish i{display:none}
-  #winter-night .night-music{width:67%}
-  #winter-night .night-start{width:27%}
+  #winter-night .night-wish i{display:none}
   #winter-night nav button{font-size:12px}
 }
-/* Narrow split views and phones leave space below the scene for a separate CTA. */
+/* Narrow split views and phones. */
 @container (aspect-ratio < 2 / 3){
   #winter-night .night-stage{--frame:min(178cqw,94cqh);top:48%;right:min(0px,50cqw - var(--frame)*.28)}
   #winter-night [data-theme="1"] .night-stage{--frame:min(146cqw,94cqh);right:0;top:48%}
   #winter-night .night-screen .night-letter{padding-top:calc(5cqh + max(44px,6.6cqw))}
   #winter-night .night-screen .night-letter h1{font-size:10.25cqw}
   #winter-night .night-screen .night-wish{font-size:max(12px,3cqw);margin-top:1.6cqh}
-  #winter-night .night-letter,#winter-night footer{--row:max(46px,10.6cqw);--foot:2cqh;--gap:2.2cqh}
-  #winter-night .night-start{bottom:calc(var(--foot) + 2 * var(--row) + 2.1 * var(--gap));right:32%;width:36%;font-size:max(14px,3.2cqw)}
-  #winter-night .night-start svg{width:4.8cqw;height:4.8cqw}
-  #winter-night .night-music{width:100%}
+  #winter-night footer{--row:max(46px,10.6cqw);--foot:2cqh;--gap:2.2cqh}
   #winter-night .night-songtext{max-width:32cqw}
   #winter-night .night-songtext small{font-size:max(11px,2.5cqw)}
   #winter-night .night-songtext strong{font-size:max(15px,3.4cqw)}
@@ -361,10 +350,8 @@
   #winter-night header{top:2%;inset-inline:3%}
   #winter-night .night-clock{font-size:12px}
   #winter-night .night-clock svg,#winter-night .night-advice,#winter-night .night-wish i{display:none}
-  #winter-night .night-letter,#winter-night [data-theme="1"] .night-letter{top:20%}
-  #winter-night .night-wish,#winter-night [data-theme="1"] .night-wish{font-size:max(11px,2.1cqw);letter-spacing:.04em;margin:1.8cqw 0 2cqw;line-height:1.2}
+  #winter-night .night-wish,#winter-night [data-theme="1"] .night-wish{font-size:max(11px,2.1cqw);letter-spacing:.04em;margin:1.8cqw 0 0;line-height:1.2}
   #winter-night [data-theme="1"] .night-wish span{max-width:34cqw}
-  #winter-night .night-start{font-size:13px}
   #winter-night footer{inset-inline:2.5%;bottom:2%}
   #winter-night .night-songtext strong{font-size:13px}
   #winter-night .night-track .night-up{display:none}
@@ -391,9 +378,9 @@
   #winter-night .night-screen[data-theme="1"] .night-stage{
     width:max(165cqh,100%);height:auto;inset:0 0 auto auto;transform:none;mask-image:none;
   }
-  #winter-night .night-screen[data-theme="1"] .night-letter{left:2.6%;width:40%;top:22%}
+  #winter-night .night-screen[data-theme="1"] .night-letter{left:2.6%;width:40%}
   #winter-night .night-screen[data-theme="1"] .night-letter h1{font-size:9.2cqw}
-  #winter-night [data-theme="1"] .night-wish{margin:3.1cqw 0 3.75cqw}
+  #winter-night [data-theme="1"] .night-wish{margin:3.1cqw 0 0}
   #winter-night [data-theme="1"] .night-wish span{max-width:33cqw}
 }
 @container (min-aspect-ratio:2/3) and (max-aspect-ratio:23/20){
@@ -402,7 +389,7 @@
     mask-image:linear-gradient(transparent,#000 4%,#000 85%,transparent 99%);
   }
   #winter-night .night-screen[data-theme="1"].quiet .night-stage{
-    --frame:min(181cqw,160cqh);top:50%;transform:translateY(-50%);
+    --frame:min(181cqw,160cqh);top:13%;transform:translateY(-9%);
     mask-image:linear-gradient(transparent,#000 3%,#000 93%,transparent);
   }
   #winter-night .night-screen[data-theme="1"] .night-sky{background:#100908}
@@ -438,14 +425,12 @@
   #winter-night [data-theme="1"] .night-stage{--frame:min(179cqw,94cqh)}
   #winter-night [data-theme="1"].quiet .night-stage{--frame:184cqw}
 }
-/* A compact review window must keep the start target clear of transport. */
+/* Compact landscape windows. */
 @container (aspect-ratio > 23/20) and (max-width:475px){
-  #winter-night .night-screen[data-theme] .night-letter{top:21%;width:43%;left:2%}
+  #winter-night .night-screen[data-theme] .night-letter{width:43%;left:2%}
   #winter-night .night-screen[data-theme] .night-letter h1{font-size:8.25cqw}
-  #winter-night .night-screen[data-theme] .night-wish{margin:1.55cqw 0 1.85cqw;letter-spacing:0;font-size:11px}
+  #winter-night .night-screen[data-theme] .night-wish{margin:1.55cqw 0 0;letter-spacing:0;font-size:11px}
   #winter-night .night-screen[data-theme] .night-wish span{max-width:39cqw}
-  #winter-night .night-screen .night-start{min-height:clamp(34px,10.25cqw,42px)}
-  #winter-night .night-start svg{width:3.4cqw;height:3.4cqw}
 }
 @container (min-aspect-ratio:2/3) and (max-aspect-ratio:23/20) and (max-width:390px){
   #winter-night .night-screen[data-theme="1"]:not(.quiet) .night-stage{--frame:min(162cqw,143cqh);top:13.6%}
@@ -491,22 +476,22 @@
   #winter-night [data-theme="3"] header{top:2.8%}
   #winter-night [data-theme="3"] .night-topright button{min-height:max(44px,min(4.35cqw,7.6cqh));background:#130e20a3}
   #winter-night .night-screen[data-theme="3"] .night-letter{
-    width:42%;left:clamp(0%,30% - 46cqh,10%);top:48.5%;transform:translateY(-50%);
+    width:42%;left:clamp(0%,30% - 46cqh,10%);
   }
   #winter-night [data-theme="3"] .night-signature{margin-bottom:min(3cqw,4.7cqh)}
   #winter-night .night-screen[data-theme="3"] .night-letter h1{font-size:min(8.7cqw,13.4cqh)}
-  #winter-night .night-screen[data-theme="3"] .night-wish{margin:min(3cqw,4.4cqh) 0 min(3.2cqw,4.7cqh);font-size:max(12px,min(1.7cqw,2.8cqh))}
+  #winter-night .night-screen[data-theme="3"] .night-wish{margin:min(3cqw,4.4cqh) 0 0;font-size:max(12px,min(1.7cqw,2.8cqh))}
   #winter-night [data-theme="3"] .night-wish span{max-width:31cqw}
-  #winter-night [data-theme="3"] .night-start{background:linear-gradient(115deg,#fff1d2,#eec398)}
 }
 @container (max-aspect-ratio:23/20){
   #winter-night [data-theme="3"] .night-stage{--frame:min(151cqw,118cqh);right:0;top:55%}
-  #winter-night [data-theme="3"].quiet .night-stage{--frame:min(154cqw,160cqh);right:0}
+  #winter-night [data-theme="3"].quiet .night-stage{--frame:min(154cqw,132cqh);right:0}
   #winter-night [data-theme="3"] .night-vignette{background:linear-gradient(transparent 72%,#120c1ca3 82%,#0d0915 92%)}
   #winter-night [data-theme="3"] .night-signature{order:1;font-size:max(11px,1.75cqmin);margin-top:1.4cqh}
 }
 @container (aspect-ratio < 2/3){
   #winter-night [data-theme="3"] .night-stage{--frame:min(151cqw,90cqh);top:50%}
+  #winter-night .night-screen.quiet .night-stage{top:56%}
   #winter-night [data-theme="3"] .night-signature{font-size:max(11px,2.6cqw);margin-top:2cqh}
 }
 @container (aspect-ratio > 23/20) and (max-height:460px){
@@ -516,6 +501,6 @@
 }
 @container (aspect-ratio > 23/20) and (max-height:420px){
   #winter-night [data-theme="3"] .night-signature{font-size:10px;margin-bottom:3cqh}
-  #winter-night .night-screen[data-theme="3"] .night-wish{margin:2.8cqh 0 3cqh;font-size:11px;letter-spacing:.04em}
+  #winter-night .night-screen[data-theme="3"] .night-wish{margin:2.8cqh 0 0;font-size:11px;letter-spacing:.04em}
   #winter-night .night-screen[data-theme="3"] .night-letter h1{font-size:11cqh}
 }

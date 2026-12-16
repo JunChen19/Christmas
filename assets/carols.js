@@ -134,9 +134,18 @@ function createCarols() {
     source.stop(t+.075);
     source=null;
   }
+  function ensureContext() {
+    if (!ctx || ctx.state==='closed') ctx = new (window.AudioContext||window.webkitAudioContext)();
+  }
+  // A suspended context can leave resume() pending until the first tap.
+  // Don't queue a silent loop or report playback while waiting for permission.
+  function tryAutoplay(index) {
+    ensureContext();
+    return ctx.state==='running' ? play(index,true) : false;
+  }
   function play(index=0,fresh=false) {
     if (!Number.isInteger(index) || !scores[index]) index=0;
-    if (!ctx || ctx.state==='closed') ctx = new (window.AudioContext||window.webkitAudioContext)();
+    ensureContext();
     const ready = ctx.resume();
     pause();
     if(fresh || selected!==index)offset=0;
@@ -163,5 +172,5 @@ function createCarols() {
     }
   }
   function getBeat() { return source ? Math.max(0,ctx.currentTime-start)*tempo : 0 }
-  return {play,pause,getBeat,setVolume};
+  return {play,tryAutoplay,pause,getBeat,setVolume};
 }
