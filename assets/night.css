@@ -192,6 +192,11 @@
     top:50%;right:min(0px,50cqw - var(--frame)*.28);
     mask-image:linear-gradient(transparent,#000 5%,#000 90%,transparent)
   }
+  /* Leave the strip of open lake beside the tree visible for the doe. */
+  #winter-night .night-screen.quiet[data-theme="0"] .night-stage{
+    --frame:min(152cqw,160cqh);
+    right:clamp(-5cqw,100cqw - var(--frame),0px);
+  }
   #winter-night [data-theme="1"].quiet .night-stage{--frame:min(151cqw,160cqh);right:0}
   #winter-night .night-vignette{
     background:linear-gradient(180deg,transparent 67%,#020a1640 78%,#020915f2 85%,#020915 98%);
@@ -417,4 +422,15 @@
   #winter-night .night-screen[data-theme="1"]:not(.quiet) .night-stage{--frame:min(162cqw,143cqh);top:13.6%}
   #winter-night .night-screen[data-theme="1"] .night-clock{font-size:11px}
   #winter-night .night-screen[data-theme="1"] .night-wish{letter-spacing:0}
+}
+/* Keep the rug and the cats' paws visible in short landscape windows. */
+@container (aspect-ratio > 167/100){
+  #winter-night .night-screen[data-theme="1"].quiet .night-sky{
+    position:absolute;inset:-5%;background:var(--theme-b) center/cover no-repeat;
+    filter:blur(32px) brightness(calc(var(--brightness,1) * .45));
+  }
+  #winter-night .night-screen[data-theme="1"].quiet .night-stage{
+    width:167cqh;inset:0 auto auto 50%;transform:translateX(-50%);
+    mask-image:linear-gradient(to right,transparent,#000 4%,#000 99%,transparent);
+  }
 }

@@ -118,7 +118,7 @@
     back.hidden=false;back.focus({preventScroll:true});
   }
   function endShow(){
-    clearTimeout(fadeTimer);winter.stop();
+    clearTimeout(fadeTimer);winter.stop();winter.immerse(false);
     screen.classList.remove('quiet','showing','no-title');
     for(const el of all('.night-chrome,.night-letter,.night-world'))el.inert=false;
     back.hidden=true;
@@ -138,6 +138,7 @@
     hideControls(e.currentTarget);
     clearTimeout(toastTime);toast.hidden=true;
     screen.classList.add('quiet');
+    winter.immerse(true);
     back.setAttribute('aria-label','轻触退出沉浸模式');
   };
   back.onclick=endShow;
