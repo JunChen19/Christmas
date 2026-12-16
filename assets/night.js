@@ -60,9 +60,31 @@
     }
     render();
   }
+  // The angled chalet already has firelight. Keep it until both remote
+  // layers are available so a slow connection never leaves a black opening.
+  const fire=q('.night-fire');
+  function prepareFire(){
+    if(!fire.dataset.layers)return;
+    const urls=fire.dataset.layers.split(' ');
+    delete fire.dataset.layers;
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){
+      return;
+    }
+    // Keep the CSS images in layout so they share the in-flight requests.
+    fire.style.opacity='0';
+    Promise.all(urls.map(url=>new Promise((resolve,reject)=>{
+      const img=new Image();
+      img.onload=()=>resolve(img);
+      img.onerror=reject;
+      img.src=url;
+    }))).then(()=>{fire.style.opacity=''}).catch(()=>{
+      // Retain the painted fire on failure and retry on the next visit.
+      fire.dataset.layers=urls.join(' ');
+    });
+  }
   function render(){
     if(screen.dataset.theme!==String(mode.scene))zoom.reset();
-    if(mode.scene===1)q('.night-layer.chalet').classList.add('loaded');
+    if(mode.scene===1)prepareFire();
     screen.dataset.theme=mode.scene;
     root.style.setProperty('--brightness',mode.light/100);
     rotate.hidden=mode.scene!==2;
