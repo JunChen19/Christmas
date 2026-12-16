@@ -107,7 +107,6 @@ function makeWinter(canvas, mode, music, finishShow){
   }
   const screen=canvas.closest('.night-screen');
   const stage=canvas.closest('.night-stage');
-  const visitors=makeVisitors(c);
   let visibleLeft=0;
   function heart(t,sx,sy){
     // Fit the surprise between the cropped left edge and the tree or mantel.
@@ -170,7 +169,6 @@ function makeWinter(canvas, mode, music, finishShow){
     }
     glint(sx,sy,19+amp*15+7*Math.cos(t*1.46)+lit*8,.48+amp*.35);
     draw(amber,sx,sy,78+amp*19,.33+.17*Math.sin(t*1.3));
-    visitors.draw(ms);
     snow(t,u===1);
     if(showStart!==null){
       if(!still)heart(elapsed,sx,sy);
@@ -183,11 +181,8 @@ function makeWinter(canvas, mode, music, finishShow){
     c.globalAlpha=1;
   }
   function resize(){
-    const rect=stage.getBoundingClientRect(),box=screen.getBoundingClientRect();
-    if(rect.width&&rect.height){
-      visibleLeft=1000*clamp((box.left-rect.left)/rect.width);
-      visitors.resize(visibleLeft,625*clamp((box.bottom-rect.top)/rect.height));
-    }
+    const rect=stage.getBoundingClientRect();
+    if(rect.width)visibleLeft=1000*clamp((screen.getBoundingClientRect().left-rect.left)/rect.width);
     const width=Math.round(Math.min(1888,canvas.clientWidth*Math.min(devicePixelRatio,2)));
     if(width>0&&width!==canvas.width){
       canvas.width=width;canvas.height=Math.round(width*.625);
@@ -203,10 +198,6 @@ function makeWinter(canvas, mode, music, finishShow){
   }).observe(canvas);
   resize();
   return {
-    immerse(on){
-      if(on&&!still&&mode.scene<2){resize();visitors.start(mode.scene)}
-      else visitors.stop();
-    },
     show(){resize();showStart=performance.now()},
     stop(){showStart=null},
     sparkle(){sparkStart=performance.now()},
