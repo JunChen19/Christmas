@@ -4,7 +4,7 @@ import {copyFileSync,mkdirSync,readFileSync,writeFileSync} from 'node:fs';
 const local = file => new URL(file,import.meta.url);
 const read = file => readFileSync(local(file),'utf8');
 const pages = process.argv.includes('--pages');
-const external = new Set(['lake.webp','hearth.webp','woodfire.webp']);
+const external = new Set(['lake.webp','chalet.webp','hearth.webp','woodfire.webp']);
 if(pages) mkdirSync(local('dist/x/assets/'),{recursive:true});
 const css = read('assets/night.css').replace(/url\(([\w.-]+\.(webp|ttf))\)/g,(_,name,format)=>{
   if(pages && external.has(name)){

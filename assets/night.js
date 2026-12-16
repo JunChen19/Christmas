@@ -8,7 +8,7 @@
   const names=['铃儿响叮当','祝你圣诞快乐','装饰大厅'];
   const views=['雪夜鎏金','壁炉暖冬','极光星树'];
   const gifts=['和身边的人合张影，把这场雪留在照片里。','一起唱完《铃儿响叮当》的副歌。','给最想念的人录一句圣诞快乐。','说一件今年想谢谢对方的小事。','让最小的乘客选下一首歌。','给新的一年选一个想一起去的地方。','给自己放一首歌的假，安静看雪。','闭上眼，许一个留到明年拆开的心愿。'];
-  const mode={scene:0,snow:44,light:100,volume:42,sync:true,song:0};
+  const mode={scene:1,snow:44,light:100,volume:42,sync:true,song:0};
   const music=createCarols(),winter=makeWinter(q('canvas'),mode,music,endShow);
   const rotate=q('.night-rotate'),toggle=q('.night-toggle'),photo=q('.night-photo img'),locket=q('.night-locket');
   const zoom=makePinch(screen,q('.night-world'),rotate,winter);

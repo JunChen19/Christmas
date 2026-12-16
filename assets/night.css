@@ -1,30 +1,32 @@
 @font-face{font-family:WinterGreeting;src:url(greeting.ttf) format("truetype");font-display:swap}
-#winter-night{--gold:#ffdfaa;--ink:#221506;--mist:#e8ebee;--ivory:#fff6e8;--ui:#0b1521;--line:#ffffff23;--theme-a:url(lake.webp);--theme-b:url(hearth.webp);color-scheme:dark;display:block;position:relative;width:100%;margin:auto;container-type:inline-size;font:400 16px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ivory);user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#winter-night{--gold:#ffdfaa;--ink:#221506;--mist:#e8ebee;--ivory:#fff6e8;--ui:#0b1521;--line:#ffffff23;--theme-a:url(lake.webp);--theme-b:url(chalet.webp);color-scheme:dark;display:block;position:relative;width:100%;margin:auto;container-type:inline-size;font:400 16px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ivory);user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 #winter-night *{box-sizing:border-box}
 #winter-night [hidden]{display:none!important}
 #winter-night :is(h1,h2,p){margin:0;padding:0;color:inherit;font-weight:400}
 #winter-night button{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;margin:0;padding:0;font:inherit;color:inherit;background:none;border:0;box-shadow:none;appearance:none;touch-action:manipulation;cursor:pointer;transition:opacity .25s,background-color .2s,transform .15s}
 #winter-night button:active{transform:scale(.965)}
 #winter-night :where(button,.night-panel>div)>svg:where(:not([viewBox])),#winter-night .night-up,#winter-night .night-photo svg{width:2.5cqw;height:2.5cqw;stroke:currentColor;fill:none;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
-#winter-night .night-screen{position:relative;isolation:isolate;width:100%;aspect-ratio:1.6;container-type:size;background:#020b16;border-radius:1.9cqw;overflow:hidden;font-size:max(13px,1.58cqw)}
+#winter-night .night-screen{position:relative;isolation:isolate;width:100%;aspect-ratio:1.6;container-type:size;background:#020b16;border-radius:1.9cqw;overflow:hidden;overflow:clip;font-size:max(13px,1.58cqw)}
 #winter-night .night-stage,#winter-night .night-layer,#winter-night .night-world,#winter-night canvas,#winter-night .night-vignette,#winter-night .night-return,#winter-night .night-scrim{position:absolute;inset:0;width:100%;height:100%}
 #winter-night .night-world{filter:brightness(var(--brightness,1));transition:filter .3s}
 #winter-night .lake{background-image:var(--theme-a),url(lake-preview.webp)}
-#winter-night .chalet{--room-preview:url(hearth-preview.webp);background-image:var(--room-preview)}
-#winter-night .chalet.loaded{background-image:var(--theme-b),var(--room-preview)}
-/* The patch extends beyond the firebox to illuminate stone and floor.
-   Registration in the 1586 × 992 room is x=1000, y=431, w=560, h=352. */
-#winter-night .night-layer.chalet{isolation:isolate;--still-fire:url(woodfire-still.webp)}
-#winter-night .night-layer.chalet::after{
-  content:"";position:absolute;pointer-events:none;mix-blend-mode:screen;
-  left:63.0517%;top:43.4476%;width:35.309%;height:35.4839%;
-  background:center/100% 100% no-repeat;
+#winter-night .chalet{background-image:var(--theme-b),url(chalet-preview.webp)}
+
+/* The firebox is inset behind the original stockings and stone lip. Only the
+   left half of it enters the shot. Use the same log plate and live fire. */
+#winter-night .night-layer.chalet{isolation:isolate;overflow:hidden}
+#winter-night .night-fire{
+  position:absolute;pointer-events:none;left:93.7%;top:51.25%;width:13.05%;height:15.7%;
+  transform-origin:left center;transform:perspective(45cqw) rotateY(-12deg);
+  background-color:#190903;
+  background-repeat:no-repeat;background-blend-mode:screen,normal;
+  background-size:165.68% 186.24%,469.23% 525%;
+  background-position:49.54% 31.28%,88.97% 60.72%;
+  box-shadow:inset 4px 5px 13px #000b,0 0 2px 2px #1a0804;
 }
-#winter-night [data-theme="1"] .night-layer.chalet::after{
-  background-image:url(woodfire.webp),var(--still-fire);
-}
+#winter-night [data-theme="1"] .night-fire{background-image:url(woodfire.webp),url(hearth.webp)}
 @media(prefers-reduced-motion:reduce){
-  #winter-night [data-theme="1"] .night-layer.chalet::after{background-image:var(--still-fire)}
+  #winter-night [data-theme="1"] .night-fire{background-image:url(woodfire-still.webp),url(hearth-preview.webp)}
 }
 #winter-night .aurora{background:radial-gradient(ellipse at 70% 65%,#0b4855 0%,transparent 42%),linear-gradient(175deg,#030416 8%,#0c2036 55%,#040c1f 85%)}
 #winter-night .night-layer{background-size:100% 100%;opacity:0;transition:opacity .75s}
@@ -130,114 +132,198 @@
   #winter-night .night-wish{font-size:1.95cqw}
   #winter-night .night-wish span{max-width:37cqw}
 }
-@container(max-width:600px){
-  #winter-night .night-screen{aspect-ratio:.72;border-radius:4cqw;background:#030a13}
-}
-@container(max-width:600px) and (aspect-ratio < 1 / 1){
-  #winter-night .night-stage{width:137%;height:85.625cqw;left:-26%;top:13cqw;mask-image:linear-gradient(transparent,black 7%,black 88%,transparent)}
-  #winter-night .night-vignette{background:linear-gradient(#020a1685,transparent 15%,transparent 48%,#01081496 70%,#010814)}
-  #winter-night header{top:2.5cqw;inset-inline:5%}
-  #winter-night .night-topright{gap:1.5cqw}
-  #winter-night .night-topright button{min-width:44px;min-height:44px;padding:0 1.9cqw;gap:1cqw;font-size:max(12px,3cqw)}
-  #winter-night .night-topright svg{width:4cqw;height:4cqw}
-  #winter-night .night-clock{display:block;font-size:max(11px,2.9cqw);line-height:1.2}
-  #winter-night .night-clock svg,#winter-night .night-advice{display:none}
-  #winter-night .night-units{gap:.7cqw;font-size:1em;margin-top:3px}
-  #winter-night .night-units b{font-size:1.22em;margin-left:.5cqw}
-  #winter-night .night-units b:first-child{margin-left:0}
-  #winter-night .night-reset-zoom{top:22%;padding:0 3.4cqw}
-  #winter-night [data-theme="1"] .night-stage{width:117%;height:73.125cqw;left:-17%;top:19cqw}
-  #winter-night [data-theme="1"] .night-letter{width:42%;top:31cqw;left:1%}
-  #winter-night [data-theme="1"] .night-letter h1{font-size:9.6cqw}
-  #winter-night [data-theme="1"] .night-wish{font-size:max(11px,2.95cqw);margin:4.5cqw 0}
-  #winter-night [data-theme="1"] .night-wish span{max-width:40cqw}
-  #winter-night .night-letter{width:49%;left:1%;top:24cqw}
-  #winter-night .night-letter h1{font-size:10.7cqw}
-  #winter-night .night-wish{margin:6cqw 0 7cqw;font-size:max(11px,2.95cqw);letter-spacing:.04em}
-  #winter-night .night-wish span{max-width:43cqw}
-  #winter-night .night-wish i{display:none}
-  #winter-night .night-primary{font-size:max(12px,3.25cqw);gap:1.6cqw;padding:0 4cqw;min-height:40px}
-  #winter-night .night-start svg{width:4.6cqw;height:4.6cqw}
-  #winter-night footer.night-chrome{display:grid;grid-template-columns:100%;bottom:3.8%;inset-inline:6%;gap:4.4cqw}
-  #winter-night .night-music{justify-content:space-between;gap:1cqw}
-  #winter-night .night-track{gap:2cqw}
-  #winter-night .night-songtext{max-width:24cqw;min-width:22cqw}
-  #winter-night .night-songtext small{font-size:max(10px,2.6cqw)}
-  #winter-night .night-songtext strong{font-size:max(13px,3.8cqw)}
-  #winter-night .night-art{width:11.2cqw;height:11.2cqw;border-radius:2cqw}
-  #winter-night .night-track .night-up{width:4cqw;height:4cqw}
-  #winter-night .night-player{gap:0}
-  #winter-night .night-player button{width:max(44px,11cqw);height:max(44px,11cqw)}
-  #winter-night .night-player svg{width:max(19px,5.6cqw);height:max(19px,5.6cqw)}
-  #winter-night nav{padding-top:3.1cqw;border-top:1px solid var(--line)}
-  #winter-night nav button{width:17cqw;gap:1.5cqw;font-size:max(12px,3.1cqw)}
-  #winter-night nav button svg{width:6.5cqw;height:6.5cqw}
-  #winter-night .night-panel{width:90%;left:5%;top:49%;padding:4.8cqw;border-radius:5cqw;font-size:max(14px,3.65cqw)}
-  #winter-night .night-row{padding:2.5cqw 0;gap:3cqw;min-height:48px}
-  #winter-night .night-panel button svg{width:5cqw;height:5cqw}
-  #winter-night .night-head{margin-bottom:3cqw}
-  #winter-night .night-head h2{font-size:max(17px,4.5cqw)}
-  #winter-night .night-thumb{width:22cqw;height:13cqw;font-size:6cqw}
-  #winter-night .night-presets{margin:3cqw 0;gap:2cqw}
-  #winter-night .night-panel input[type=range]{height:42px}
-  #winter-night .night-toast{bottom:29%;width:max-content;max-width:85%}
-  #winter-night:not(.night-fill) .night-screen.quiet .night-stage{width:222.223%;height:100%;inset:0 auto auto -108%;mask-image:none}
-  #winter-night:not(.night-fill) .night-screen.quiet[data-theme="1"] .night-stage{width:165%;height:103.125cqw;inset:50% auto auto -65%;transform:translateY(-50%)}
-}
-@container(max-width:395px) and (aspect-ratio < 1 / 1){
-  #winter-night .night-topright button{gap:0;min-width:49px}
-  #winter-night .night-topright svg{display:none}
-  #winter-night .night-units{font-size:11px}
-  #winter-night .night-full[aria-pressed=true] span{font-size:11px}
-}
 #winter-night.night-fill{width:100%;height:100%;margin:0;overflow:hidden;background:#020b16;container-type:size}
 #winter-night.night-fill .night-screen{height:100%;aspect-ratio:auto;border-radius:0}
 #winter-night .night-screen.quiet .night-return{touch-action:none;cursor:default}
-#winter-night .night-screen.quiet .night-stage{mask-image:none}
-#winter-night.night-fill .night-screen .night-stage{
+#winter-night .night-panel{max-height:94%;overflow:auto;overscroll-behavior:contain}
+
+/* Both ordinary windows and fullscreen use the same live display rectangle.
+   Keep the 1000 × 625 scene, its fire, canvas lights and hit targets together. */
+#winter-night .night-stage{
   width:clamp(160cqh,100%,184cqh);height:auto;aspect-ratio:8/5;
   inset:22% auto auto min(0px,max(100% - 160cqh,50% - 113.6cqh));
-  transform:translateY(-22%);mask-image:none;
+  transform:translateY(-22%);
 }
-#winter-night.night-fill .night-screen:before{
-  content:"";position:absolute;inset:-5%;background:#0b1c2d center/cover no-repeat;
-  filter:blur(32px) brightness(calc(var(--brightness,1) * .55));
+#winter-night [data-theme="1"] .night-stage{left:auto;right:0}
+@container (aspect-ratio > 184 / 100) or (aspect-ratio < 15 / 10){
+  #winter-night .night-sky{
+    position:absolute;inset:-5%;background:#081528 center/cover no-repeat;
+    filter:blur(32px) brightness(calc(var(--brightness,1) * .45));
+  }
+  #winter-night [data-theme="0"] .night-sky{background-image:var(--theme-a)}
+  #winter-night [data-theme="1"] .night-sky{background-image:var(--theme-b)}
 }
-#winter-night.night-fill [data-theme="0"]:before{background-image:var(--theme-a)}
-#winter-night.night-fill [data-theme="1"]:before{background-image:var(--theme-b)}
 @container (aspect-ratio > 184 / 100){
-  #winter-night.night-fill .night-screen .night-stage{
-    left:50%;transform:translate(-50%,-22%);
-    mask-image:linear-gradient(to right,transparent,#000 5%,#000 97%,transparent);
-  }
-  #winter-night.night-fill .night-screen .night-letter{top:17%;transform:scale(.8);transform-origin:top center}
-  #winter-night.night-fill .night-screen .night-panel{font-size:min(3.1cqh,1.58cqw);transform:translateY(-50%) scale(.8);transform-origin:left center}
-  #winter-night.night-fill footer{bottom:2%}
+  #winter-night .night-screen .night-stage{left:50%;right:auto;transform:translate(-50%,-22%)}
+  #winter-night .night-stage{mask-image:linear-gradient(to right,transparent,#000 5%,#000 99%,transparent)}
+  #winter-night .night-screen .night-letter{top:17%;transform:scale(.8);transform-origin:top center}
+  #winter-night .night-screen .night-panel{font-size:min(3.1cqh,1.58cqw);transform:translateY(-50%) scale(.8);transform-origin:left center}
+  #winter-night footer{bottom:2%}
 }
-@container (aspect-ratio < 15 / 10){
-  #winter-night.night-fill .night-screen:not(.quiet) .night-stage{
-    width:100%;height:auto;inset:49% auto auto 0;transform:translateY(-50%);
-    mask-image:linear-gradient(transparent,#000 5%,#000 89%,transparent);
+@container (aspect-ratio < 15 / 10) and (aspect-ratio > 23 / 20){
+  #winter-night .night-screen:not(.quiet) .night-stage{
+    width:100%;inset:49% auto auto 0;transform:translateY(-50%);
   }
-  #winter-night.night-fill .night-screen:not(.quiet) .night-letter{top:calc(49% - 17.5cqw)}
-  #winter-night.night-fill [data-theme="1"].quiet .night-stage{
-    width:min(163%,160cqh);height:auto;inset:50% 0 auto auto;transform:translateY(-50%);
-    mask-image:linear-gradient(transparent,#000 5%,#000 89%,transparent);
+  #winter-night .night-screen:not(.quiet) .night-stage{mask-image:linear-gradient(transparent,#000 5%,#000 89%,transparent)}
+  #winter-night .night-screen:not(.quiet) .night-letter{top:calc(49% - 17.5cqw)}
+}
+
+/* The 54:59 portrait panel can be slightly wider than tall after system bars.
+   Leave the same controls mounted while the viewport changes shape. */
+@container (max-aspect-ratio:23/20){
+  #winter-night .night-screen .night-sky{
+    inset:0;filter:brightness(var(--brightness,1));
+    background:radial-gradient(ellipse at 50% 28%,#092036,transparent 58%),linear-gradient(#030c18,#010814);
   }
+  #winter-night [data-theme="0"] .night-sky:after{
+    content:"";position:absolute;inset:0 0 auto;height:min(32%,32cqw);opacity:.7;
+    background:var(--theme-a) left top/170% auto no-repeat;mask-image:linear-gradient(#000,transparent);
+  }
+  #winter-night [data-theme="1"] .night-sky{background:#100908}
+  #winter-night [data-theme="2"] .night-sky{background:radial-gradient(ellipse at 40% 36%,#052333,#030416 55%,#030916)}
+  #winter-night .night-stage{
+    --frame:min(178cqw,117cqh);
+    width:var(--frame);inset:55% 0 auto auto;transform:translateY(-50%);
+    mask-image:linear-gradient(transparent,#000 7%,#000 87%,transparent);
+  }
+  #winter-night [data-theme="1"] .night-stage{--frame:min(146cqw,119cqh);top:56%}
+  #winter-night .night-screen.quiet .night-stage{
+    --frame:min(201cqw,160cqh);
+    top:50%;right:min(0px,50cqw - var(--frame)*.28);
+    mask-image:linear-gradient(transparent,#000 5%,#000 90%,transparent)
+  }
+  #winter-night [data-theme="1"].quiet .night-stage{--frame:min(151cqw,160cqh);right:0}
+  #winter-night .night-vignette{
+    background:linear-gradient(180deg,transparent 67%,#020a1640 78%,#020915f2 85%,#020915 98%);
+  }
+  #winter-night [data-theme="1"] .night-vignette{background:linear-gradient(180deg,transparent 68%,#180d09cf 81%,#110e0f 95%)}
+  #winter-night header{
+    --bar:max(44px,6.6cqmin);
+    inset:2cqh 4.5% auto;height:var(--bar);font-size:max(13px,2.2cqmin)
+  }
+  #winter-night .night-clock{font-size:max(12px,2.15cqmin);gap:1.15cqw}
+  #winter-night .night-clock svg{width:3.4cqmin;height:3.4cqmin}
+  #winter-night .night-units{gap:.65cqw}
+  #winter-night .night-topright{gap:1.5cqw}
+  #winter-night .night-topright button{min-width:44px;min-height:var(--bar);gap:1cqw;padding:0 2.2cqw}
+  #winter-night .night-topright svg{width:max(17px,3.1cqmin);height:max(17px,3.1cqmin)}
+  #winter-night .night-reset-zoom{top:14%;padding:0 3cqw;font-size:max(14px,2.3cqmin)}
+  #winter-night .night-letter,#winter-night footer{
+    --row:max(44px,7.25cqmin);
+    --foot:1.9cqh;--gap:1.65cqh;
+  }
+  #winter-night .night-screen .night-letter{inset:0;width:100%;padding-top:calc(3.75cqh + max(44px,6.6cqmin))}
+  #winter-night .night-screen .night-letter h1{
+    flex-direction:row;align-items:center;justify-content:center;width:max-content;
+    font-size:clamp(30px,7.65cqh,9.5cqw);line-height:.96;transform:none;
+    filter:drop-shadow(0 1px 1.4cqw #ffa91c45)
+  }
+  #winter-night .night-letter h1 span{width:auto;padding:.45em .35em;margin:-.45em -.25em}
+  #winter-night .night-letter h1 span:first-child{padding-right:.35em}
+  #winter-night .night-letter h1:before{inset:18% -.47em auto auto;width:.21em;height:.3em}
+  #winter-night .night-letter h1:after{inset:10% -.65em auto auto;width:.11em;height:.15em}
+  #winter-night .night-screen .night-wish{margin:.85cqh 0 0;font-size:max(12px,2.15cqmin);line-height:1.35;gap:2.2cqw}
+  #winter-night .night-screen .night-wish span{max-width:76cqw}
+  #winter-night .night-wish i{width:5.8cqw}
+  #winter-night .night-wish i:after{width:.65cqw;height:.65cqw}
+  #winter-night .night-start{
+    position:absolute;bottom:calc(var(--foot) + var(--row) + var(--gap));right:5%;width:24%;
+    font-size:max(14px,2.5cqmin);min-height:var(--row);gap:1.1cqw;letter-spacing:.06em;padding:0;
+  }
+  #winter-night .night-start svg{width:max(17px,3.4cqmin);height:max(17px,3.4cqmin)}
+  #winter-night footer.night-chrome{
+    display:grid;grid-template-columns:100%;grid-template-rows:repeat(2,var(--row));
+    bottom:var(--foot);inset-inline:5%;row-gap:var(--gap);pointer-events:none
+  }
+  #winter-night footer button{pointer-events:auto}
+  #winter-night .night-screen:is(.quiet,.showing) footer button{pointer-events:none}
+  #winter-night .night-advice{display:none}
+  #winter-night .night-music{width:70%;justify-content:space-between;gap:1cqw}
+  #winter-night .night-track{gap:1.8cqw;min-height:44px}
+  #winter-night .night-songtext{max-width:23cqw;min-width:16cqw}
+  #winter-night .night-songtext small{font-size:max(11px,1.92cqmin)}
+  #winter-night .night-songtext strong{font-size:max(14px,2.53cqmin)}
+  #winter-night .night-art{width:var(--row);height:var(--row);border-radius:1.5cqw}
+  #winter-night .night-track .night-up{width:max(15px,2.7cqmin);height:max(15px,2.7cqmin)}
+  #winter-night .night-player{gap:1.7cqw}
+  #winter-night .night-player button{width:var(--row);height:var(--row)}
+  #winter-night .night-player svg{width:max(20px,3.55cqmin);height:max(20px,3.55cqmin)}
+  #winter-night nav{position:relative;gap:0;justify-content:space-around;height:100%}
+  #winter-night nav:before{
+    content:"";position:absolute;top:calc(var(--gap)*-.45);width:100%;height:1px;
+    background:linear-gradient(90deg,transparent,#e6ceaf48 15%,#e6ceaf48 85%,transparent)
+  }
+  #winter-night nav button{width:25%;height:100%;flex-direction:row;gap:1.25cqw;font-size:max(13px,2.35cqmin)}
+  #winter-night nav button svg{width:max(20px,3.65cqmin);height:max(20px,3.65cqmin)}
+  #winter-night .night-panel{width:78%;left:11%;top:50%;padding:3.4cqmin 4cqw;border-radius:3cqw;font-size:max(15px,2.55cqmin)}
+  #winter-night .night-row{padding:1.5cqmin 0;gap:3cqw;min-height:max(48px,8.5cqmin)}
+  #winter-night .night-panel button svg{width:1.4em;height:1.4em}
+  #winter-night .night-head{margin-bottom:2cqmin}
+  #winter-night .night-head h2{font-size:1.23em}
+  #winter-night .night-thumb{width:18cqmin;height:10.5cqmin;font-size:5cqmin}
+  #winter-night .night-head .night-close{width:max(44px,6.3cqmin);height:max(44px,6.3cqmin)}
+  #winter-night .night-panel input[type=text]{font-size:max(16px,1em)}
+  #winter-night .night-presets{margin:2cqmin 0;gap:1cqw;font-size:.88em}
+  #winter-night .night-panel :is(.night-primary,.night-del,.night-presets button){min-height:max(44px,6.7cqmin)}
+  #winter-night .night-panel input[type=range]{height:max(44px,6cqmin)}
+  #winter-night .night-toast{bottom:24%;width:max-content;max-width:85%;font-size:max(13px,2.3cqmin)}
 }
-@container (aspect-ratio < 1 / 1){
-  #winter-night.night-fill .night-screen:not(.quiet) .night-stage{width:137%;left:-26%;top:46%}
-  #winter-night.night-fill .night-screen:not(.quiet) .night-letter{top:calc(46% - 28cqw)}
-  #winter-night.night-fill .night-screen[data-theme="1"]:not(.quiet) .night-stage{width:116%;left:-16%;top:46%}
-  #winter-night.night-fill .night-screen[data-theme="1"]:not(.quiet) .night-letter{top:calc(46% - 22cqw)}
+@container (max-aspect-ratio:23/20) and (max-width:515px){
+  #winter-night .night-clock{display:block;font-size:max(11px,2.4cqw);line-height:1.2}
+  #winter-night .night-clock svg,#winter-night .night-track .night-up{display:none}
+  #winter-night .night-units{margin-top:3px;font-size:1em}
+  #winter-night .night-units b{font-size:1.2em}
+  #winter-night .night-units b:first-child{margin-left:0}
+  #winter-night .night-topright button{font-size:12px}
+  #winter-night .night-player{gap:0}
+  #winter-night .night-songtext{max-width:calc(60cqw - 176px)}
+  #winter-night .night-panel{width:90%;left:5%;padding:4.5cqw;border-radius:4cqw}
+  #winter-night .night-start{font-size:13px}
 }
-@container (min-width:601px){
+@container (max-aspect-ratio:23/20) and (max-width:425px){
+  #winter-night .night-topright svg{display:none}
+  #winter-night .night-topright button{min-width:49px}
+  #winter-night .night-units,#winter-night .night-full[aria-pressed=true] span{font-size:11px}
+}
+@container (min-aspect-ratio:2/3) and (max-aspect-ratio:23/20) and (max-height:560px){
+  #winter-night .night-stage{--frame:max(100cqw,110cqh);top:54%}
+  #winter-night [data-theme="1"] .night-stage{--frame:max(100cqw,115cqh)}
+  #winter-night .night-screen .night-letter{padding-top:calc(3.1cqh + 44px)}
+  #winter-night .night-screen .night-letter h1{font-size:max(26px,7.3cqh)}
+  #winter-night .night-screen .night-wish{margin:.4cqh 0 0;font-size:11px}
+  #winter-night .night-letter,#winter-night footer{--foot:.65cqh;--gap:1.2cqh}
+  #winter-night .night-art{width:36px;height:36px}
+}
+@container (min-aspect-ratio:2/3) and (max-aspect-ratio:23/20) and (max-width:425px){
+  #winter-night .night-start svg,#winter-night .night-songtext,#winter-night .night-wish i{display:none}
+  #winter-night .night-music{width:67%}
+  #winter-night .night-start{width:27%}
+  #winter-night nav button{font-size:12px}
+}
+/* Narrow split views and phones leave space below the scene for a separate CTA. */
+@container (aspect-ratio < 2 / 3){
+  #winter-night .night-stage{--frame:min(178cqw,94cqh);top:48%;right:min(0px,50cqw - var(--frame)*.28)}
+  #winter-night [data-theme="1"] .night-stage{--frame:min(146cqw,94cqh);right:0;top:48%}
+  #winter-night .night-screen .night-letter{padding-top:calc(5cqh + max(44px,6.6cqw))}
+  #winter-night .night-screen .night-letter h1{font-size:10.25cqw}
+  #winter-night .night-screen .night-wish{font-size:max(12px,3cqw);margin-top:1.6cqh}
+  #winter-night .night-letter,#winter-night footer{--row:max(46px,10.6cqw);--foot:2cqh;--gap:2.2cqh}
+  #winter-night .night-start{bottom:calc(var(--foot) + 2 * var(--row) + 2.1 * var(--gap));right:32%;width:36%;font-size:max(14px,3.2cqw)}
+  #winter-night .night-start svg{width:4.8cqw;height:4.8cqw}
+  #winter-night .night-music{width:100%}
+  #winter-night .night-songtext{max-width:32cqw}
+  #winter-night .night-songtext small{font-size:max(11px,2.5cqw)}
+  #winter-night .night-songtext strong{font-size:max(15px,3.4cqw)}
+  #winter-night nav button{flex-direction:column;gap:.8cqw;font-size:max(12px,2.8cqw)}
+  #winter-night nav button svg{width:5.5cqw;height:5.5cqw}
+}
+@container (min-width:601px) and (aspect-ratio > 23 / 20){
   #winter-night .night-player button,#winter-night nav button{min-width:44px;min-height:44px}
   #winter-night .night-primary{min-height:max(44px,5.25cqw)}
   #winter-night .night-topright button{min-height:max(44px,4.35cqw)}
   #winter-night .night-close{min-height:44px;min-width:44px}
 }
-@container (max-width:600px) and (aspect-ratio >= 1 / 1){
+@container (max-width:600px) and (aspect-ratio > 23 / 20){
   #winter-night header{top:2%;inset-inline:3%}
   #winter-night .night-clock{font-size:12px}
   #winter-night .night-clock svg,#winter-night .night-advice,#winter-night .night-wish i{display:none}
@@ -254,7 +340,7 @@
   #winter-night .night-panel{top:50%;width:56%;max-height:96%;overflow:auto}
   #winter-night .night-toast{width:max-content;max-width:90%}
 }
-@container (max-width:472px) and (aspect-ratio >= 1 / 1){
+@container (max-width:472px) and (aspect-ratio > 23 / 20){
   #winter-night .night-songtext,#winter-night .night-until:has(+ .night-units:not([hidden])),#winter-night .night-topright svg{display:none}
   #winter-night .night-topright button{min-width:48px}
   #winter-night .night-art{width:36px;height:36px}
@@ -262,3 +348,73 @@
   #winter-night .night-player{gap:0}
 }
 @media(prefers-reduced-motion:reduce){#winter-night *{transition:none!important;animation:none!important}}
+
+/* A slant view of the same room in both layouts. The right edge is fixed so
+   the tree grows towards the centre and the hearth remains partially visible. */
+#winter-night [data-theme="1"] .night-locket{left:64%;top:43%}
+#winter-night [data-theme="1"] .night-hidden-gift{left:53%;width:30%;bottom:18%;height:10%}
+@container (aspect-ratio > 23 / 20) and (aspect-ratio <= 184/100){
+  #winter-night .night-screen[data-theme="1"] .night-stage{
+    width:max(165cqh,100%);height:auto;inset:0 0 auto auto;transform:none;mask-image:none;
+  }
+  #winter-night .night-screen[data-theme="1"] .night-letter{left:2.6%;width:40%;top:22%}
+  #winter-night .night-screen[data-theme="1"] .night-letter h1{font-size:9.2cqw}
+  #winter-night [data-theme="1"] .night-wish{margin:3.1cqw 0 3.75cqw}
+  #winter-night [data-theme="1"] .night-wish span{max-width:33cqw}
+}
+@container (min-aspect-ratio:2/3) and (max-aspect-ratio:23/20){
+  #winter-night .night-screen[data-theme="1"] .night-stage{
+    --frame:min(171cqw,151cqh);top:11.85%;right:0;transform:translateY(-9%);
+    mask-image:linear-gradient(transparent,#000 4%,#000 85%,transparent 99%);
+  }
+  #winter-night .night-screen[data-theme="1"].quiet .night-stage{
+    --frame:min(181cqw,160cqh);top:50%;transform:translateY(-50%);
+    mask-image:linear-gradient(transparent,#000 3%,#000 93%,transparent);
+  }
+  #winter-night .night-screen[data-theme="1"] .night-sky{background:#100908}
+  #winter-night .night-screen[data-theme="1"] .night-vignette{
+    background:linear-gradient(180deg,#0b060572,transparent 11%,transparent 74%,#0e090ac7 82%,#100c0dfc 90%);
+  }
+  #winter-night .night-screen[data-theme="1"] .night-letter{
+    align-items:flex-start;padding:clamp(16cqh,21cqh,24cqw) 0 0 3cqw;
+  }
+  #winter-night [data-theme="1"] .night-letter h1{
+    flex-direction:column;align-items:center;width:34cqw;line-height:.95;
+    font-size:7.45cqmin;transform:rotate(-6deg)
+  }
+  #winter-night [data-theme="1"] .night-letter h1 span{width:100%;margin:-.41em 0;padding:.41em 0}
+  #winter-night [data-theme="1"] .night-letter h1 span:first-child{padding-right:2.3cqw}
+  #winter-night [data-theme="1"] .night-letter h1:before{inset:18% 9% auto auto}
+  #winter-night [data-theme="1"] .night-letter h1:after{inset:9% 6% auto auto}
+  #winter-night [data-theme="1"] .night-wish{margin:3cqw 0 0;line-height:1.55;letter-spacing:.08em;font-size:max(11px,2.1cqmin);width:34cqw;gap:1.25cqw}
+  #winter-night [data-theme="1"] .night-wish i{width:3.2cqw;flex:none}
+  #winter-night [data-theme="1"] .night-wish span{max-width:25cqw}
+  #winter-night [data-theme="1"] .night-clock{font-size:max(12px,1.96cqmin)}
+  #winter-night [data-theme="1"] .night-topright button{background:#1a110ec9}
+  #winter-night [data-theme="1"] .night-clock svg{width:3cqmin;height:3cqmin}
+}
+@container (min-aspect-ratio:2/3) and (max-aspect-ratio:23/20) and (max-width:620px){
+  #winter-night [data-theme="1"] .night-clock{display:block;font-size:12px}
+  #winter-night [data-theme="1"] .night-units{margin-top:3px}
+  #winter-night [data-theme="1"] .night-clock svg{display:none}
+  #winter-night [data-theme="1"] .night-wish i{display:none}
+  #winter-night [data-theme="1"] .night-wish span{max-width:33cqw}
+}
+@container (aspect-ratio < 2/3){
+  #winter-night [data-theme="1"] .night-stage{--frame:min(179cqw,94cqh)}
+  #winter-night [data-theme="1"].quiet .night-stage{--frame:184cqw}
+}
+/* A compact review window must keep the start target clear of transport. */
+@container (aspect-ratio > 23/20) and (max-width:475px){
+  #winter-night .night-screen[data-theme] .night-letter{top:21%;width:43%;left:2%}
+  #winter-night .night-screen[data-theme] .night-letter h1{font-size:8.25cqw}
+  #winter-night .night-screen[data-theme] .night-wish{margin:1.55cqw 0 1.85cqw;letter-spacing:0;font-size:11px}
+  #winter-night .night-screen[data-theme] .night-wish span{max-width:39cqw}
+  #winter-night .night-screen .night-start{min-height:clamp(34px,10.25cqw,42px)}
+  #winter-night .night-start svg{width:3.4cqw;height:3.4cqw}
+}
+@container (min-aspect-ratio:2/3) and (max-aspect-ratio:23/20) and (max-width:390px){
+  #winter-night .night-screen[data-theme="1"]:not(.quiet) .night-stage{--frame:min(162cqw,143cqh);top:13.6%}
+  #winter-night .night-screen[data-theme="1"] .night-clock{font-size:11px}
+  #winter-night .night-screen[data-theme="1"] .night-wish{letter-spacing:0}
+}

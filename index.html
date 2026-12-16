@@ -8,9 +8,9 @@
 <title>圣诞夜 · 岁末有雪，身边有你</title>
 <link rel="stylesheet" href="assets/night.css">
 <style>
-html,body{background:#010710;margin:0;min-height:100%}body{display:grid;place-items:center;min-height:100vh;min-height:100svh}
-@media(min-width:601px){#winter-night{width:min(100vw,160vh);width:min(100vw,160svh)}}
-@media(max-width:600px) and (orientation:landscape){#winter-night{width:min(100vw,160vh);width:min(100vw,160svh)}#winter-night .night-screen{aspect-ratio:1.6;border-radius:1.9cqw}}
+html,body{background:#010710;margin:0}
+#winter-night{height:100vh;height:100dvh;box-sizing:border-box;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#winter-night .night-screen{height:100%;aspect-ratio:auto;border-radius:0}
 html.page-expanded,html.page-expanded body{overflow:hidden;overscroll-behavior:none}
 #winter-night.night-fill{position:fixed;inset:0;height:100vh;height:100dvh}
 </style>
@@ -36,12 +36,13 @@ html.page-expanded,html.page-expanded body{overflow:hidden;overscroll-behavior:n
     </defs>
   </svg>
   <div class="night-screen">
+    <div class="night-sky" aria-hidden="true"></div>
     <div class="night-stage">
       <div class="night-world">
         <!-- Flame footage adapted from Pixabay and Egor Avsyukov under the Pexels License.
              https://www.pexels.com/video/campfire-at-night-855587/
              https://www.pexels.com/video/close-up-footage-of-burning-fire-woods-5952389/ -->
-        <div class="night-layer lake"></div><div class="night-layer chalet"></div><div class="night-layer aurora"></div>
+        <div class="night-layer lake"></div><div class="night-layer chalet"><div class="night-fire"></div></div><div class="night-layer aurora"></div>
         <canvas aria-hidden="true"></canvas>
         <button class="night-hidden-gift" aria-label="拆开树下的礼物" data-open="gift"></button>
         <button class="night-rotate" aria-label="拖动或按左右键旋转星光树" hidden></button>
