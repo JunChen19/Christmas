@@ -9,21 +9,22 @@
 #winter-night .night-screen{position:relative;isolation:isolate;width:100%;aspect-ratio:1.6;container-type:size;background:#020b16;border-radius:1.9cqw;overflow:hidden;font-size:max(13px,1.58cqw)}
 #winter-night .night-stage,#winter-night .night-layer,#winter-night .night-world,#winter-night canvas,#winter-night .night-vignette,#winter-night .night-return,#winter-night .night-scrim{position:absolute;inset:0;width:100%;height:100%}
 #winter-night .night-world{filter:brightness(var(--brightness,1));transition:filter .3s}
-#winter-night .lake{background-image:var(--theme-a)}
-#winter-night .chalet{background-image:var(--theme-b)}
+#winter-night .lake{background-image:var(--theme-a),url(lake-preview.webp)}
+#winter-night .chalet{--room-preview:url(hearth-preview.webp);background-image:var(--room-preview)}
+#winter-night .chalet.loaded{background-image:var(--theme-b),var(--room-preview)}
 /* The patch extends beyond the firebox to illuminate stone and floor.
    Registration in the 1586 × 992 room is x=1000, y=431, w=560, h=352. */
-#winter-night .night-layer.chalet{isolation:isolate}
+#winter-night .night-layer.chalet{isolation:isolate;--still-fire:url(woodfire-still.webp)}
 #winter-night .night-layer.chalet::after{
   content:"";position:absolute;pointer-events:none;mix-blend-mode:screen;
   left:63.0517%;top:43.4476%;width:35.309%;height:35.4839%;
   background:center/100% 100% no-repeat;
 }
 #winter-night [data-theme="1"] .night-layer.chalet::after{
-  background-image:url(woodfire.webp);
+  background-image:url(woodfire.webp),var(--still-fire);
 }
 @media(prefers-reduced-motion:reduce){
-  #winter-night [data-theme="1"] .night-layer.chalet::after{background-image:url(woodfire-still.webp)}
+  #winter-night [data-theme="1"] .night-layer.chalet::after{background-image:var(--still-fire)}
 }
 #winter-night .aurora{background:radial-gradient(ellipse at 70% 65%,#0b4855 0%,transparent 42%),linear-gradient(175deg,#030416 8%,#0c2036 55%,#040c1f 85%)}
 #winter-night .night-layer{background-size:100% 100%;opacity:0;transition:opacity .75s}

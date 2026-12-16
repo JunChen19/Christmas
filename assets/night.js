@@ -62,6 +62,7 @@
   }
   function render(){
     if(screen.dataset.theme!==String(mode.scene))zoom.reset();
+    if(mode.scene===1)q('.night-layer.chalet').classList.add('loaded');
     screen.dataset.theme=mode.scene;
     root.style.setProperty('--brightness',mode.light/100);
     rotate.hidden=mode.scene!==2;

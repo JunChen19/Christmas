@@ -12,4 +12,6 @@
 
 ## GitHub Pages
 
-源码保存在本仓库。线上版本由 [JunChen19/junchen19.github.io](https://github.com/JunChen19/junchen19.github.io/tree/main/x) 的 `main` 分支发布，入口为 `x/index.html`。更新网站时，重新生成单文件，将它复制到该路径并提交到站点仓库。只推送源码不会更新线上版本。
+源码保存在本仓库。线上版本由 [JunChen19/junchen19.github.io](https://github.com/JunChen19/junchen19.github.io/tree/main/x) 的 `main` 分支发布。运行 `node build.mjs --pages` 生成 `dist/x/`，再将这个目录同步到站点仓库的 `x/` 并提交。只推送源码不会更新线上版本。
+
+线上入口内嵌交互脚本、字体和小尺寸预览。高清场景图单独缓存，选中「壁炉暖冬」时才请求炉火动画。
